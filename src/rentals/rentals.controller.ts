@@ -10,9 +10,7 @@ import {
   Query,
   Req,
   UseGuards,
-  UseInterceptors,
 } from '@nestjs/common';
-import { CacheInterceptor } from '@nestjs/cache-manager';
 import {
   ApiBearerAuth,
   ApiBody,
@@ -55,7 +53,6 @@ export class RentalsController {
   }
 
   @Get()
-  @UseInterceptors(CacheInterceptor)
   @ApiOperation({ summary: 'Listar aluguéis' })
   @ApiResponse({ status: 200, description: 'Lista de aluguéis.' })
   findAll(
@@ -66,7 +63,6 @@ export class RentalsController {
   }
 
   @Get('active')
-  @UseInterceptors(CacheInterceptor)
   @ApiOperation({ summary: 'Listar aluguéis em andamento' })
   @ApiResponse({
     status: 200,
@@ -80,7 +76,6 @@ export class RentalsController {
   }
 
   @Get('overdue')
-  @UseInterceptors(CacheInterceptor)
   @ApiOperation({ summary: 'Listar aluguéis em atraso' })
   @ApiResponse({
     status: 200,

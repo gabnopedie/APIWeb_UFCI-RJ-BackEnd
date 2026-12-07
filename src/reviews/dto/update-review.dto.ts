@@ -6,7 +6,6 @@ import {
     Max,
     MaxLength,
     Min,
-    ValidateIf,
  } from 'class-validator';
 
 export class UpdateReviewDto {

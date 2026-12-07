@@ -9,10 +9,8 @@ import {
   Post,
   Query,
   UseGuards,
-  UseInterceptors,
   Req,
 } from '@nestjs/common';
-import { CacheInterceptor } from '@nestjs/cache-manager';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -52,7 +50,6 @@ export class UsersController {
   @Get()
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
-  @UseInterceptors(CacheInterceptor)
   findAll(@Query() query: ListUsersDto) {
     return this.users.findAll(query);
   }
@@ -60,7 +57,6 @@ export class UsersController {
   @Get('active')
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
-  @UseInterceptors(CacheInterceptor)
   findActive(@Query() query: ListUsersDto) {
     return this.users.findActive(query);
   }
@@ -68,7 +64,6 @@ export class UsersController {
   @Get(':id/rentals')
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
-  @UseInterceptors(CacheInterceptor)
   findRentals(@Param('id', ParseIntPipe) id: number) {
     return this.users.findRentals(id);
   }

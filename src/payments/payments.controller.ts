@@ -10,9 +10,7 @@ import {
   Query,
   Req,
   UseGuards,
-  UseInterceptors,
 } from '@nestjs/common';
-import { CacheInterceptor } from '@nestjs/cache-manager';
 import {
   ApiBearerAuth,
   ApiBody,
@@ -51,7 +49,6 @@ export class PaymentsController {
   }
 
   @Get()
-  @UseInterceptors(CacheInterceptor)
   @ApiOperation({ summary: 'Listar todos os pagamentos' })
   @ApiResponse({ status: 200, description: 'Lista de pagamentos.' })
   findAll(
@@ -62,7 +59,6 @@ export class PaymentsController {
   }
 
   @Get('pending')
-  @UseInterceptors(CacheInterceptor)
   @ApiOperation({
     summary: 'Consultar pagamentos pendentes',
   })

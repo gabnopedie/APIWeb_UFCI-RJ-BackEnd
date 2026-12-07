@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { CacheModule } from '@nestjs/cache-manager';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -16,10 +15,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    CacheModule.register({
-      isGlobal: true,
-      ttl: 60000,
-    }),
     AuthModule,
     CategoriesModule,
     ReviewsModule,
